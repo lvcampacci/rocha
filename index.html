@@ -1,0 +1,956 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contabilidade Rocha</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --gold: #b58b43;
+  --gold-light: #d4b477;
+  --white: #fff;
+  --paper: #f5f3ee;
+  --black: #171714;
+  --gray: #77766f;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--paper);
+  color: var(--black);
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
+}
+
+a { text-decoration: none; color: inherit; }
+
+img { display: block; width: 100%; object-fit: cover; }
+
+button { font: inherit; }
+
+.header {
+  height: 82px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 5.5%;
+  background: var(--white);
+  position: relative;
+  z-index: 20;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 800;
+  letter-spacing: -.7px;
+  font-size: 16px;
+}
+
+.logo-mark {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  background: var(--gold);
+  color: white;
+  font-family: 'Archivo Black', sans-serif;
+  font-size: 23px;
+}
+
+.logo small {
+  display: block;
+  color: #8a877f;
+  font-size: 8px;
+  letter-spacing: 2px;
+  margin-top: 4px;
+  font-weight: 600;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 34px;
+}
+
+.nav a {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.nav a:hover { color: var(--gold); }
+
+.nav .contact-nav {
+  background: var(--black);
+  color: white;
+  padding: 14px 20px;
+}
+
+.menu {
+  display: none;
+  border: 0;
+  background: none;
+  font-size: 27px;
+  cursor: pointer;
+}
+
+/* HERO */
+
+.hero {
+  min-height: 690px;
+  height: calc(100vh - 82px);
+  max-height: 850px;
+  background: var(--black);
+  color: white;
+  display: grid;
+  grid-template-columns: 53% 47%;
+  position: relative;
+}
+
+.hero-copy {
+  padding: 75px 0 65px 10.5%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  z-index: 2;
+}
+
+.kicker {
+  font-size: 10px;
+  letter-spacing: 2.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--gold-light);
+}
+
+.hero h1 {
+  font-family: 'Archivo Black', sans-serif;
+  font-size: clamp(58px, 7.2vw, 104px);
+  line-height: .91;
+  letter-spacing: -5px;
+  text-transform: uppercase;
+  max-width: 700px;
+}
+
+.hero h1 span {
+  color: var(--gold-light);
+  display: block;
+}
+
+.hero-description {
+  max-width: 370px;
+  font-size: 15px;
+  line-height: 1.8;
+  color: #d0cec8;
+}
+
+.hero-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  padding-right: 30px;
+}
+
+.gold-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 22px;
+  color: white;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 800;
+  border-bottom: 1px solid var(--gold);
+  padding-bottom: 12px;
+}
+
+.gold-link span {
+  color: var(--gold-light);
+  font-size: 20px;
+}
+
+.hero-image {
+  position: relative;
+  overflow: hidden;
+  min-width: 0;
+}
+
+.hero-image img {
+  height: 100%;
+  object-position: center;
+  filter: saturate(.75);
+}
+
+.hero-image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(23,23,20,.45), transparent 45%),
+              linear-gradient(0deg, rgba(23,23,20,.18), transparent 45%);
+}
+
+.hero-image-caption {
+  position: absolute;
+  z-index: 2;
+  bottom: 34px;
+  right: 35px;
+  color: white;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* STATEMENT */
+
+.statement {
+  padding: 135px 10%;
+  background: var(--paper);
+  display: grid;
+  grid-template-columns: 31% 69%;
+  gap: 30px;
+}
+
+.statement-aside {
+  padding-top: 12px;
+  color: var(--gold);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.statement h2 {
+  font-size: clamp(37px, 5.2vw, 70px);
+  letter-spacing: -3.5px;
+  line-height: 1.03;
+  max-width: 900px;
+  font-weight: 800;
+}
+
+.statement h2 em {
+  font-style: normal;
+  color: var(--gold);
+}
+
+/* IMAGE STORY */
+
+.story {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 610px;
+  background: white;
+}
+
+.story-photo {
+  min-height: 610px;
+  position: relative;
+}
+
+.story-photo img {
+  height: 100%;
+  position: absolute;
+  inset: 0;
+}
+
+.story-text {
+  padding: 100px 12%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.overline {
+  color: var(--gold);
+  text-transform: uppercase;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.story-text h2 {
+  font-family: 'Archivo Black', sans-serif;
+  font-size: clamp(39px, 4.8vw, 67px);
+  letter-spacing: -3px;
+  line-height: .98;
+  margin: 25px 0;
+}
+
+.story-text p {
+  color: var(--gray);
+  font-size: 14px;
+  line-height: 1.9;
+  max-width: 440px;
+}
+
+/* SERVICES: EDITORIAL TYPOGRAPHY */
+
+.services {
+  padding: 120px 8.5% 135px;
+  background: #e9e5dc;
+}
+
+.services-intro {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 30px;
+  margin-bottom: 70px;
+}
+
+.services-intro h2 {
+  font-family: 'Archivo Black', sans-serif;
+  font-size: clamp(45px, 7vw, 90px);
+  letter-spacing: -5px;
+  line-height: .9;
+  max-width: 700px;
+}
+
+.services-intro p {
+  max-width: 260px;
+  font-size: 13px;
+  line-height: 1.8;
+  color: #6f6b63;
+}
+
+.services-canvas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  border-top: 1px solid #c9c3b8;
+}
+
+.service {
+  padding: 37px 35px 40px 0;
+  min-height: 190px;
+  border-bottom: 1px solid #c9c3b8;
+}
+
+.service:nth-child(even) {
+  border-left: 1px solid #c9c3b8;
+  padding-left: 35px;
+}
+
+.service h3 {
+  font-size: clamp(24px, 3vw, 37px);
+  font-weight: 800;
+  letter-spacing: -1.5px;
+}
+
+.service p {
+  margin-top: 13px;
+  max-width: 390px;
+  color: #706d65;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.service-wide {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  padding: 38px 0;
+}
+
+.service-wide h3 {
+  font-family: 'Archivo Black', sans-serif;
+  color: var(--gold);
+  font-size: clamp(30px, 4.7vw, 61px);
+  line-height: 1;
+  max-width: 600px;
+}
+
+.service-wide p {
+  max-width: 270px;
+}
+
+/* FULL BLEED PHOTO */
+
+.photo-break {
+  min-height: 550px;
+  position: relative;
+  background: var(--black);
+  overflow: hidden;
+}
+
+.photo-break img {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  opacity: .58;
+  object-position: center 45%;
+}
+
+.photo-break::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(16,16,14,.88), rgba(16,16,14,.15));
+}
+
+.photo-break-content {
+  position: relative;
+  z-index: 2;
+  color: white;
+  padding: 115px 10%;
+  max-width: 850px;
+}
+
+.photo-break-content .overline { color: var(--gold-light); }
+
+.photo-break h2 {
+  font-family: 'Archivo Black', sans-serif;
+  font-size: clamp(48px, 7.5vw, 100px);
+  line-height: .95;
+  letter-spacing: -5px;
+  margin-top: 27px;
+}
+
+.photo-break h2 span { color: var(--gold-light); }
+
+.photo-break p {
+  max-width: 420px;
+  color: #e0ded8;
+  font-size: 14px;
+  line-height: 1.8;
+  margin-top: 28px;
+}
+
+/* BUSINESS SUPPORT */
+
+.support {
+  padding: 125px 10%;
+  background: white;
+}
+
+.support-heading {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8%;
+  align-items: end;
+  margin-bottom: 70px;
+}
+
+.support-heading h2 {
+  font-family: 'Archivo Black', sans-serif;
+  font-size: clamp(42px, 5.5vw, 74px);
+  line-height: .95;
+  letter-spacing: -4px;
+}
+
+.support-heading p {
+  max-width: 430px;
+  color: var(--gray);
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.support-visual {
+  display: grid;
+  grid-template-columns: 1.15fr .85fr;
+  gap: 18px;
+  align-items: stretch;
+}
+
+.support-image {
+  min-height: 420px;
+  overflow: hidden;
+}
+
+.support-image img { height: 100%; }
+
+.support-quote {
+  background: var(--black);
+  color: white;
+  padding: 55px 12%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.quote-mark {
+  color: var(--gold);
+  font-family: Georgia, serif;
+  font-size: 100px;
+  line-height: .6;
+}
+
+.support-quote h3 {
+  font-size: clamp(28px, 3.5vw, 44px);
+  line-height: 1.1;
+  letter-spacing: -1.5px;
+}
+
+.support-quote p {
+  font-size: 12px;
+  line-height: 1.8;
+  color: #c6c3ba;
+  margin-top: 25px;
+}
+
+/* SOCIAL */
+
+.social {
+  padding: 80px 10%;
+  background: var(--gold);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+}
+
+.social h2 {
+  font-family: 'Archivo Black', sans-serif;
+  font-size: clamp(35px, 5vw, 64px);
+  line-height: .95;
+  letter-spacing: -3px;
+}
+
+.social p {
+  font-size: 13px;
+  margin-top: 14px;
+}
+
+.social a {
+  border: 1px solid var(--black);
+  padding: 18px 25px;
+  text-transform: uppercase;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  white-space: nowrap;
+  transition: background .2s, color .2s;
+}
+
+.social a:hover {
+  background: var(--black);
+  color: white;
+}
+
+/* CONTACT */
+
+.contact {
+  min-height: 490px;
+  padding: 100px 10%;
+  background: var(--black);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  position: relative;
+  overflow: hidden;
+}
+
+.contact::before {
+  content: "ROCHA";
+  position: absolute;
+  right: -25px;
+  bottom: -95px;
+  font-family: 'Archivo Black', sans-serif;
+  font-size: clamp(130px, 25vw, 340px);
+  color: rgba(255,255,255,.035);
+  line-height: 1;
+  pointer-events: none;
+}
+
+.contact .overline { color: var(--gold-light); }
+
+.contact h2 {
+  font-family: 'Archivo Black', sans-serif;
+  font-size: clamp(49px, 7vw, 94px);
+  line-height: .94;
+  letter-spacing: -5px;
+  max-width: 850px;
+  margin: 25px 0 35px;
+  position: relative;
+  z-index: 1;
+}
+
+.contact-button {
+  background: var(--gold);
+  color: var(--black);
+  padding: 19px 27px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  position: relative;
+  z-index: 1;
+}
+
+.contact-button:hover { background: var(--gold-light); }
+
+/* FOOTER */
+
+.footer {
+  background: #11110f;
+  color: white;
+  padding: 35px 5.5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+}
+
+.footer p {
+  font-size: 10px;
+  color: #99968d;
+  line-height: 1.8;
+  text-align: right;
+}
+
+/* MOBILE */
+
+@media(max-width: 850px) {
+  .nav { gap: 18px; }
+
+  .hero {
+    height: auto;
+    max-height: none;
+    min-height: auto;
+    grid-template-columns: 1fr;
+  }
+
+  .hero-copy {
+    padding: 70px 7% 55px;
+    min-height: 570px;
+  }
+
+  .hero-image { height: 480px; }
+
+  .statement {
+    padding: 90px 7%;
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .story { grid-template-columns: 1fr; }
+  .story-photo { min-height: 430px; }
+  .story-text { padding: 75px 8%; }
+
+  .services { padding: 90px 7%; }
+  .support { padding: 90px 7%; }
+  .support-visual { grid-template-columns: 1fr; }
+  .support-image { min-height: 390px; }
+}
+
+@media(max-width: 620px) {
+  .header { padding: 0 6%; height: 72px; }
+  .menu { display: block; }
+
+  .nav {
+    display: none;
+    position: absolute;
+    top: 72px;
+    left: 0;
+    right: 0;
+    background: white;
+    padding: 25px 7%;
+    flex-direction: column;
+    align-items: flex-start;
+    border-top: 1px solid #eee;
+  }
+
+  .nav.open { display: flex; }
+
+  .hero-copy {
+    padding: 55px 6% 45px;
+    min-height: 520px;
+  }
+
+  .hero h1 {
+    font-size: clamp(55px, 15vw, 83px);
+    letter-spacing: -3px;
+  }
+
+  .hero-description { font-size: 13px; }
+  .hero-image { height: 370px; }
+
+  .statement { padding: 75px 6%; }
+  .statement h2 { letter-spacing: -2px; }
+
+  .story-photo { min-height: 330px; }
+  .story-text { padding: 65px 7%; }
+  .story-text h2 { letter-spacing: -2px; }
+
+  .services { padding: 75px 6%; }
+
+  .services-intro {
+    flex-direction: column;
+    align-items: flex-start;
+    margin-bottom: 45px;
+  }
+
+  .services-intro h2 { letter-spacing: -3px; }
+
+  .services-canvas { grid-template-columns: 1fr; }
+
+  .service,
+  .service:nth-child(even) {
+    border-left: 0;
+    padding: 27px 0;
+    min-height: auto;
+  }
+
+  .service-wide {
+    grid-column: auto;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .photo-break { min-height: 500px; }
+  .photo-break-content { padding: 85px 7%; }
+  .photo-break h2 { letter-spacing: -3px; }
+
+  .support { padding: 75px 6%; }
+
+  .support-heading {
+    grid-template-columns: 1fr;
+    gap: 25px;
+    margin-bottom: 40px;
+  }
+
+  .support-heading h2 { letter-spacing: -3px; }
+  .support-image { min-height: 300px; }
+  .support-quote { min-height: 300px; padding: 40px 8%; }
+
+  .social {
+    padding: 65px 7%;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .social h2 { letter-spacing: -2px; }
+
+  .contact {
+    min-height: 430px;
+    padding: 75px 7%;
+  }
+
+  .contact h2 { letter-spacing: -3px; }
+
+  .footer {
+    padding: 30px 7%;
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .footer p { text-align: left; }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+  <a class="logo" href="#inicio">
+    <span class="logo-mark">R</span>
+    <span>
+      CONTABILIDADE ROCHA
+      <small>CONTABILIDADE EMPRESARIAL</small>
+    </span>
+  </a>
+
+  <button class="menu" onclick="document.querySelector('.nav').classList.toggle('open')" aria-label="Abrir menu">☰</button>
+
+  <nav class="nav">
+    <a href="#sobre">A Rocha</a>
+    <a href="#servicos">Serviços</a>
+    <a href="#gestao">Gestão</a>
+    <a href="#redes">Instagram</a>
+    <a href="#contato" class="contact-nav">Fale conosco ↗</a>
+  </nav>
+</header>
+
+<main>
+
+<section class="hero" id="inicio">
+  <div class="hero-copy">
+    <div class="kicker">CONTABILIDADE ROCHA — SOLUÇÕES EMPRESARIAIS</div>
+
+    <h1>
+      SUA EMPRESA.
+      <span>EM BOAS</span>
+      MÃOS.
+    </h1>
+
+    <p class="hero-description">
+      Contabilidade, obrigações fiscais e suporte empresarial para quem
+      administra uma empresa e precisa manter cada parte do negócio em ordem.
+    </p>
+
+    <div class="hero-bottom">
+      <a href="#servicos" class="gold-link">
+        Descubra nossos serviços <span>↘</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-image">
+    <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1500&q=90" alt="Profissionais trabalhando juntos em ambiente empresarial">
+    <div class="hero-image-caption">CONTABILIDADE PARA EMPRESAS</div>
+  </div>
+</section>
+
+<section class="statement" id="sobre">
+  <div class="statement-aside">CONTABILIDADE ROCHA / NOSSA ATUAÇÃO</div>
+  <h2>
+    A gestão de uma empresa envolve muito mais do que
+    <em>fechar números no fim do mês.</em>
+  </h2>
+</section>
+
+<section class="story">
+  <div class="story-photo">
+    <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1300&q=90" alt="Ambiente profissional moderno">
+  </div>
+
+  <div class="story-text">
+    <div class="overline">Uma contabilidade conectada à empresa</div>
+    <h2>O que acontece nos bastidores também importa.</h2>
+    <p>
+      Obrigações fiscais, registros contábeis, folha de pagamento e questões
+      societárias fazem parte da estrutura de uma empresa. A Rocha trabalha
+      para manter essas rotinas acompanhadas, com informações organizadas
+      e atenção às responsabilidades de cada negócio.
+    </p>
+  </div>
+</section>
+
+<section class="services" id="servicos">
+  <div class="services-intro">
+    <h2>CONTABILIDADE<br>EM TODAS AS FRENTES.</h2>
+    <p>
+      Da rotina fiscal às decisões administrativas, diferentes áreas precisam
+      funcionar em conjunto para que a empresa mantenha sua organização.
+    </p>
+  </div>
+
+  <div class="services-canvas">
+    <div class="service">
+      <h3>Contábil</h3>
+      <p>Escrituração, demonstrações contábeis, balanços e acompanhamento dos registros da empresa.</p>
+    </div>
+
+    <div class="service">
+      <h3>Fiscal e tributário</h3>
+      <p>Apuração de impostos, declarações, obrigações acessórias e acompanhamento tributário.</p>
+    </div>
+
+    <div class="service">
+      <h3>Departamento pessoal</h3>
+      <p>Folha de pagamento, admissões, rescisões, encargos e rotinas trabalhistas.</p>
+    </div>
+
+    <div class="service">
+      <h3>Societário</h3>
+      <p>Abertura de empresas, alterações contratuais, regularização e encerramento.</p>
+    </div>
+
+    <div class="service service-wide">
+      <h3>Assessoria empresarial</h3>
+      <p>Orientação e suporte para questões administrativas, contábeis e fiscais da operação.</p>
+    </div>
+  </div>
+</section>
+
+<section class="photo-break" id="gestao">
+  <img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1900&q=90" alt="Escritório empresarial contemporâneo">
+
+  <div class="photo-break-content">
+    <div class="overline">GESTÃO E ORGANIZAÇÃO</div>
+    <h2>O empresário precisa enxergar <span>o negócio por inteiro.</span></h2>
+    <p>
+      A informação contábil faz parte da gestão. Entender obrigações,
+      acompanhar resultados e conhecer a situação da empresa ajuda a
+      conduzir a operação com mais clareza.
+    </p>
+  </div>
+</section>
+
+<section class="support">
+  <div class="support-heading">
+    <h2>Uma estrutura que acompanha a realidade da empresa.</h2>
+    <p>
+      Cada negócio possui suas próprias demandas. O enquadramento tributário,
+      a folha de pagamento, as obrigações fiscais e os registros contábeis
+      precisam refletir a atividade exercida e a estrutura da empresa.
+    </p>
+  </div>
+
+  <div class="support-visual">
+    <div class="support-image">
+      <img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=1300&q=90" alt="Espaço de trabalho empresarial">
+    </div>
+
+    <div class="support-quote">
+      <div class="quote-mark">“</div>
+      <div>
+        <h3>Decisões empresariais precisam de informações confiáveis.</h3>
+        <p>
+          Acompanhar a contabilidade é parte da administração. Não apenas
+          uma obrigação que aparece no calendário.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="social" id="redes">
+  <div>
+    <h2>ROCHA NO<br>SEU DIA A DIA.</h2>
+    <p>Conteúdos sobre contabilidade, legislação e gestão empresarial.</p>
+  </div>
+  <a href="https://www.instagram.com/SEU_PERFIL_AQUI/" target="_blank" rel="noopener">Acesse nosso Instagram ↗</a>
+</section>
+
+<section class="contact" id="contato">
+  <div class="overline">CONTABILIDADE ROCHA</div>
+  <h2>Vamos falar sobre a contabilidade da sua empresa?</h2>
+  <a href="https://wa.me/5500000000000" target="_blank" rel="noopener" class="contact-button">Iniciar conversa pelo WhatsApp ↗</a>
+</section>
+
+</main>
+
+<footer class="footer">
+  <a class="logo" href="#inicio">
+    <span class="logo-mark">R</span>
+    <span>
+      CONTABILIDADE ROCHA
+      <small>CONTABILIDADE EMPRESARIAL</small>
+    </span>
+  </a>
+
+  <p>
+    CONTABILIDADE • FISCAL • PESSOAL • SOCIETÁRIO<br>
+    © 2026 CONTABILIDADE ROCHA
+  </p>
+</footer>
+
+<script>
+document.querySelectorAll('.nav a').forEach(link => {
+  link.addEventListener('click', () => {
+    document.querySelector('.nav').classList.remove('open');
+  });
+});
+</script>
+
+</body>
+</html>
